@@ -1,0 +1,23 @@
+FROM apache/spark:3.5.1
+
+USER root
+
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    gcc \
+    g++ \
+    librdkafka-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --upgrade pip
+
+COPY requirements.txt /tmp/requirements.txt
+
+RUN pip3 install -r /tmp/requirements.txt
+
+RUN python3 -c "from pyspark.sql import SparkSession; spark = SparkSession.builder.appName('preload-jars').config('spark.jars.packages', 'org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.postgresql:postgresql:42.7.3').getOrCreate(); spark.stop()"
+
+ENV SPARK_HOME=/opt/spark
+ENV PATH=$SPARK_HOME/bin:$PATH
+
+WORKDIR /opt/spark-apps
