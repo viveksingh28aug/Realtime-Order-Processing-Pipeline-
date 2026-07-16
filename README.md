@@ -37,9 +37,9 @@ The project follows industry-standard real-time data engineering practices and i
 
 The following architecture illustrates the complete real-time streaming workflow.
 
-```md
+
 ![Project Architecture](screenshots/architecture.png)
-```
+
 
 ---
 
@@ -47,9 +47,9 @@ The following architecture illustrates the complete real-time streaming workflow
 
 Real-time order events generated and published to Kafka topics.
 
-```md
+
 ![Kafka Producer](screenshots/kafka_producer.png)
-```
+
 
 ---
 
@@ -57,9 +57,9 @@ Real-time order events generated and published to Kafka topics.
 
 PySpark Structured Streaming consuming Kafka events and processing records in real time.
 
-```md
+
 ![Spark Streaming](screenshots/spark_streaming.png)
-```
+
 
 ---
 
@@ -67,9 +67,9 @@ PySpark Structured Streaming consuming Kafka events and processing records in re
 
 Docker containers running all required services, including Kafka, Zookeeper, PostgreSQL, and Spark components.
 
-```md
+
 ![Docker Containers](screenshots/docker_containers.png)
-```
+
 
 ---
 
@@ -77,9 +77,9 @@ Docker containers running all required services, including Kafka, Zookeeper, Pos
 
 PostgreSQL database storing processed and analytics-ready records.
 
-```md
+
 ![PostgreSQL Tables](screenshots/postgres_tables.png)
-```
+
 
 ---
 
@@ -87,9 +87,9 @@ PostgreSQL database storing processed and analytics-ready records.
 
 Example SQL queries executed on processed order data.
 
-```md
+
 ![SQL Queries](screenshots/sql_queries.png)
-```
+
 
 ---
 
